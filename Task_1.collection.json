@@ -1,0 +1,179 @@
+{
+	"info": {
+		"_postman_id": "bbcc4a2d-7e7a-4fa6-8279-f39f974c0de2",
+		"name": "Task_1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "16427407"
+	},
+	"item": [
+		{
+			"name": "Create Perk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(201);\r",
+							"});\r",
+							"\r",
+							"const response = pm.response.json();\r",
+							"pm.collectionVariables.set(\"perkId\", response.perk._id);\r",
+							"pm.collectionVariables.set(\"perkTitle\", response.perk.title);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\":\"new_perk\",\r\n    \"description\":\"A New Perk\",\r\n    \"category\":\"tech\",\r\n    \"discountPercent\":\"65\",\r\n    \"merchant\": \"Mabrouk\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/perks/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"perks",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Perk By Id",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/perks/insert_id_here",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"perks",
+						"insert_id_here"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Perk By Title",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Perks",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\":\"new_perk\",\r\n    \"description\":\"A New Perk\",\r\n    \"category\":\"tech\",\r\n    \"discountPercent\":\"65\",\r\n    \"merchant\": \"Me\"\r\n}"
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/perks/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"perks",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Perk By Id",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\":\"Updated_Perk\",\r\n    \"description\":\"This Perk was updated\",\r\n    \"category\":\"fitness\",\r\n    \"discountPercent\":\"32\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/perks/{{perkId}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"perks",
+						"{{perkId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Perk by Id",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/perks/{{perkId}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"perks",
+						"{{perkId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "perkId",
+			"value": ""
+		},
+		{
+			"key": "perkTitle",
+			"value": ""
+		}
+	]
+}
